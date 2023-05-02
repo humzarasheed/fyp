@@ -4,3 +4,30 @@
 .navbar-nav .nav-link {
   color: #ffffff99 !important;
 }
+
+/* slider css  */
+.home-2-img {
+  background-image: url("../public/assets/images/services/normal.jpg");
+}
+.image-bg {
+  background-size: cover;
+  background-size: cover;
+  background-repeat: no-repeat;
+  margin: 0 auto;
+  background-position: center center;
+}
+.slider .img-color-overlay {
+  background-color: rgba(255, 255, 255, 0.7);
+}
+
+.slider div {
+  color: #1e1e1e;
+}
+
+.home-padding {
+  padding: 180px 0;
+}
+.section-separator {
+  padding: 100px 0;
+}
+/* end slider css  */
