@@ -1,21 +1,27 @@
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 
+import { Route, BrowserRouter as Router, Routes } from 'react-router-dom';
+
 import { Container } from "react-bootstrap";
-import Slider from "./components/Slider";
+import HomeScreen from "./screens/HomeScreen";
+import ServiceScreen from "./screens/ServiceScreen";
+import '../src/custom';
 
 const App = () => {
   return (
-    <>
+    <Router>
       <Header />
       <main>
-        <Slider />
-        <Container>
-          <h1>Welcome to Auto Glow</h1>
-        </Container>
+        {/* <Container> */}
+          <Routes>
+            <Route path="/" Component={HomeScreen} exact />
+            <Route path="/service/:id" Component={ServiceScreen} />
+          </Routes>
+        {/* </Container> */}
       </main>
       <Footer />
-    </>
+    </Router>
   );
 };
 
