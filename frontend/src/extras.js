@@ -1,4 +1,4 @@
-const services = [
+const extras = [
   {
     _id: "1",
     name: "Shine",
@@ -61,4 +61,4 @@ const services = [
   },
 ];
 
-export default services;
+export default extras;
