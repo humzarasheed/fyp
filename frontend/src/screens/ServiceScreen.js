@@ -1,0 +1,314 @@
+import React, { useState, useEffect, useRef } from "react";
+// import services from "../services";
+import { Link, useParams } from "react-router-dom";
+import {
+  Button,
+  Col,
+  Container,
+  Form,
+  Image,
+  ListGroup,
+  Row,
+} from "react-bootstrap";
+import Rating from "../components/Rating";
+import vehicle_types from "../vehicle_types";
+import Datetime from "react-datetime";
+import "react-datetime/css/react-datetime.css";
+import GooglePlacesAutocomplete from "react-google-autocomplete";
+import DetailingExtraRow from "../components/DetailingExtraRow";
+import extras from "../extras";
+import axios from "axios";
+
+function ServiceScreen() {
+  const { id } = useParams();
+  const [ service, setService ] = useState({});
+  const [services, setServices] = useState([]);
+  const scrollRef = useRef(null);
+  // Service Extras rows
+  const [rows, setRows] = useState([""]);
+  const [selectedExtras, setSelectedExtras] = useState([]);
+  const [showDetailingExtras, setShowDetailingExtras] = useState(false);
+  const [showAppointmentForm, setShowAppointmentForm] = useState(false);
+
+  const handlePlaceSelect = (place) => {
+    console.log(place);
+  };
+
+  const [buttonPosition, setButtonPosition] = useState({
+    x: window.innerWidth - 200,
+    y: window.innerHeight / 2 - 80,
+  });
+
+  const handleDragStart = (event) => {
+    event.dataTransfer.setData("text/plain", event.target.id);
+  };
+
+  const handleDragEnd = (event) => {
+    setButtonPosition({ x: event.clientX, y: event.clientY });
+  };
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+  const handleServiceExtraChange = (index, selectedExtraId) => {
+    const updatedRows = [...rows];
+    updatedRows[index] = selectedExtraId;
+    setRows(updatedRows);
+  };
+
+  const handleAddRow = () => {
+    setRows([...rows, ""]);
+  };
+
+  const handleExtraRowChange = (selectedExtraId) => {
+    setSelectedExtras((prevSelectedExtras) => {
+      if (selectedExtraId) {
+        return [...prevSelectedExtras, selectedExtraId];
+      } else {
+        return prevSelectedExtras;
+      }
+    });
+  };
+
+  const handleDeleteExtra = (serviceId) => {
+    const updatedRows = [...rows];
+    setRows(updatedRows.filter((service) => service !== serviceId));
+    // setSelectedExtras((prevSelectedExtras) => {
+    //   return prevSelectedExtras.splice(prevSelectedExtras.indexOf(serviceId), 1);
+    // });
+  };
+
+  const toggleDetailingExtras = () => {
+    setShowDetailingExtras(!showDetailingExtras);
+    // console.log(rows.length);
+    if(showDetailingExtras && rows.length < 1) {
+      handleAddRow();
+    }
+  }
+
+  const handleShowAppForm = () => {
+    setShowAppointmentForm(true);
+    scrollToElement();
+  }
+
+  const scrollToElement = () => {
+    scrollRef.current.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  useEffect(() => {
+    const fetchService = async () => {
+      const { data } = await axios.get(`/api/service/${id}`);
+      setService(data);
+    }
+    fetchService();
+    const fetchServices = async () => {
+      const { data } = await axios.get('/api/services');
+      setServices(data);
+    }
+    fetchServices();
+  }, []);
+
+  return (
+    <>
+      <Container>
+        <Link className="btn rounded btn-dark text-light my-3" to="/">
+          Go Back
+        </Link>
+        <Row>
+          <Col md={9}>
+            <Image
+              src={service?.image}
+              alt={service?.name}
+              fluid
+              className="p-5"
+            />
+
+            <ListGroup variant="flush">
+              <ListGroup.Item>
+                <h3>{service?.name}</h3>
+              </ListGroup.Item>
+              <ListGroup.Item>
+                <Rating
+                  value={service?.rating}
+                  text={` ${service?.numReviews} reviews`}
+                />
+              </ListGroup.Item>
+              <ListGroup.Item>
+                <h6 className="mt-2">Description</h6> {service?.description}
+              </ListGroup.Item>
+            </ListGroup>
+          </Col>
+          <Col md={3}>
+            <button
+              className="bookApointment neon rotateAnimation"
+              id="draggableButton"
+              draggable="true"
+              onDragStart={handleDragStart}
+              onDragEnd={handleDragEnd}
+              style={{
+                position: "fixed",
+                left: buttonPosition.x,
+                top: buttonPosition.y,
+              }}
+              onClick={handleShowAppForm}
+            >
+              <span className="neonSpan"></span>
+              <span className="neonSpan"></span>
+              <span className="neonSpan"></span>
+              <span className="neonSpan"></span>
+              Book an <br />
+              appointment <br />
+              <i className="far fa-2x fa-check-circle CircleIcon"></i>
+              <br />
+              <small className="bottom-text">Tell us what date and</small>
+              <small className="bottom-text">time</small>
+              <small className="bottom-text">you prefer</small>
+            </button>
+          </Col>
+        </Row>
+        <div ref={scrollRef}>
+        {showAppointmentForm && (
+        <Row className="ps-3 mt-3" ref={scrollRef}>
+          <Col md={6}>
+            <h6 className="py-3">Appointment Details</h6>
+            <Form>
+              <Form.Group
+                as={Row}
+                className="mb-3"
+                controlId="formHorizontalEmail"
+              >
+                <Form.Label column className="py-0" sm={4}>
+                  Service Name
+                </Form.Label>
+                <Col sm={8}>
+                  <Form.Select>
+                    {services.map((s, index) => (
+                      <option
+                        key={index}
+                        defaultValue={service?._id === s._id}
+                        value={s._id}
+                      >
+                        {s.name}
+                      </option>
+                    ))}
+                  </Form.Select>
+                </Col>
+              </Form.Group>
+
+              <Form.Group
+                as={Row}
+                className="mb-3"
+                controlId="formHorizontalEmail"
+              >
+                <Form.Label column className="py-0" sm={4}>
+                  Vehicle Type
+                </Form.Label>
+                <Col sm={8}>
+                  <Form.Select>
+                    <option>Select Vehicle Type</option>
+                    {vehicle_types.map((type, index) => (
+                      <option key={index} value={type._id}>
+                        {type.name}
+                      </option>
+                    ))}
+                  </Form.Select>
+                </Col>
+              </Form.Group>
+              <Form.Group
+                as={Row}
+                className="mb-3"
+                controlId="formHorizontalEmail"
+              >
+                <Form.Label column className="py-0" sm={4}>
+                  Date & Time
+                </Form.Label>
+                <Col sm={8}>
+                  <Datetime
+                    id="datetimePicker"
+                    inputProps={{ placeholder: "Select Date and Time" }}
+                  />
+                </Col>
+              </Form.Group>
+              <Form.Group
+                as={Row}
+                className="mb-3"
+                controlId="formHorizontalEmail"
+              >
+                <Form.Label column className="py-0" sm={4}>
+                  Detailing Location
+                </Form.Label>
+                <Col sm={8}>
+                  <GooglePlacesAutocomplete
+                    className="form-control"
+                    apiKey="AIzaSyCLwLUlZEALsUUhJ0bOmuu_ciYvWnuhsCc"
+                    autocompletionrequest={{
+                      types: ["address"],
+                      componentRestrictions: { country: "pk" },
+                    }}
+                    selectprops={{
+                      onChange: handlePlaceSelect,
+                      placeholder: "Choose location",
+                      className: "form-control",
+                      id: "origin",
+                    }}
+                  />
+                </Col>
+              </Form.Group>
+              <Form.Group
+                as={Row}
+                controlId="formHorizontalEmail"
+              >
+                <Col sm={8}>
+                  <Form.Check
+                    type="checkbox"
+                    id="default-checkbox"
+                    label="Add Detailing Extras"
+                    checked={showDetailingExtras}
+                    onChange={toggleDetailingExtras}
+                  />
+                </Col>
+              </Form.Group>
+              {showDetailingExtras && (
+              <Row>
+                {rows.map((selectedExtraId, index) => (
+                  <DetailingExtraRow
+                    key={index}
+                    extras={extras}
+                    handleServiceExtraChange={(selectedExtraId) =>
+                      handleServiceExtraChange(index, selectedExtraId)
+                    }
+                    selectedExtraId={selectedExtraId}
+                    readOnly={!!selectedExtraId}
+                    onExtraChange={handleExtraRowChange}
+                    selectedExtras={selectedExtras}
+                    showDelButton={index !== rows.length - 1 ? true : false}
+                    onDelete={handleDeleteExtra}
+                  />
+                ))}
+                <Col md={1} className="mt-3">
+                  <Button className="btn-secondary rounded-2 btn-sm h-75 p-2 mt-1" onClick={handleAddRow}>
+                    <span className="fa fa-plus"></span>
+                  </Button>
+                </Col>
+              </Row>
+              )}
+
+              <Form.Group as={Row} className="my-3 mt-5">
+                <Col sm={{ span: 12 }}>
+                  <Button type="submit" className="btn btn-block">
+                    Save Details
+                  </Button>
+                </Col>
+              </Form.Group>
+            </Form>
+          </Col>
+        </Row>
+        )}
+        </div>
+      </Container>
+    </>
+  );
+}
+
+export default ServiceScreen;

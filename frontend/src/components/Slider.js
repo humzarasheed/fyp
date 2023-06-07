@@ -1,19 +1,20 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 const Slider = () => {
   return (
-    <section className="slider mh-home image-bg home-2-img" id="mh-home">
-      <div className="img-foverlay img-color-overlay">
+    <section className="slider slider-bg">
+      <div className="img-color-overlay">
         <div className="container">
-          <div className="row section-separator xs-column-reverse vertical-middle-content home-padding">
+          <div className="row section-separator">
             <div className="col-sm-6">
-              <div className="mh-header-info">
+              <div className="basic-info">
                 <div
-                  className="mh-promo wow fadeInUp"
+                  className="wow fadeInUp"
                   data-wow-duration="0.8s"
                   data-wow-delay="0.1s"
                 >
-                  <span>Hello I'm</span>
+                  <span>The first car wash app</span>
                 </div>
 
                 <h2
@@ -24,37 +25,37 @@ const Slider = () => {
                   Welcome to Auto Glow
                 </h2>
                 <h4
-                  className="wow fadeInUp"
+                  className="wow fadeInUp text-primary-dark"
                   data-wow-duration="0.8s"
                   data-wow-delay="0.3s"
                 >
-                  The first car wash app
+                  Professional detailing is our priority
                 </h4>
 
-                <ul>
+                <ul className="ps-3">
                   <li
                     className="wow fadeInUp"
                     data-wow-duration="0.8s"
                     data-wow-delay="0.4s"
                   >
-                    <i className="fa fa-envelope"></i>
-                    <a href="mailto:">getemail@email.com</a>
+                    <i className="fas fa-envelope"></i>
+                    <Link to="mailto:">autoglow@gmail.com</Link>
                   </li>
                   <li
                     className="wow fadeInUp"
                     data-wow-duration="0.8s"
                     data-wow-delay="0.5s"
                   >
-                    <i className="fa fa-phone"></i>
-                    <a href="callto:">+12 986 987 7867</a>
+                    <i className="fas fa-phone"></i>
+                    <Link to="callto:">+12 986 987 7867</Link>
                   </li>
                   <li
                     className="wow fadeInUp"
                     data-wow-duration="0.8s"
                     data-wow-delay="0.6s"
                   >
-                    <i className="fa fa-map-marker"></i>
-                    <address>37, Pollsatnd, New York, United State</address>
+                    <i className="fas fa-map-marker"></i>
+                    <address>37, Bio Park, BZU, Multan</address>
                   </li>
                 </ul>
 
@@ -64,24 +65,24 @@ const Slider = () => {
                   data-wow-delay="0.7s"
                 >
                   <li>
-                    <a href="/">
-                      <i className="fa fa-facebook"></i>
-                    </a>
+                    <Link to="/">
+                      <i className="fa-brands fa-facebook"></i>
+                    </Link>
                   </li>
                   <li>
-                    <a href="/">
-                      <i className="fa fa-twitter"></i>
-                    </a>
+                    <Link to="/">
+                      <i className="fa-brands fa-twitter"></i>
+                    </Link>
                   </li>
                   <li>
-                    <a href="/">
-                      <i className="fa fa-github"></i>
-                    </a>
+                    <Link to="/">
+                      <i className="fa-brands fa-github"></i>
+                    </Link>
                   </li>
                   <li>
-                    <a href="/">
-                      <i className="fa fa-dribbble"></i>
-                    </a>
+                    <Link to="/">
+                      <i className="fa-brands fa-dribbble"></i>
+                    </Link>
                   </li>
                 </ul>
               </div>
