@@ -98,7 +98,7 @@ function ServiceScreen() {
 
   useEffect(() => {
     const fetchService = async () => {
-      const { data } = await axios.get(`/api/service/${id}`);
+      const { data } = await axios.get(`/api/services/${id}`);
       setService(data);
     }
     fetchService();

@@ -7,12 +7,12 @@ import { Link } from 'react-router-dom'
 function Service({service}) {
   return (
     <Card className='my-3 p-3 rounded'> 
-        <Link to={`/service/${service._id}`}>
+        <Link to={`/services/${service._id}`}>
             <Card.Img src={service.image} variant='top' />
         </Link>
 
         <Card.Body>
-            <Link to={`/service/${service._id}`}>
+            <Link to={`/services/${service._id}`}>
                 <Card.Title as='div'>
                     <strong>{service.name}</strong>
                 </Card.Title>

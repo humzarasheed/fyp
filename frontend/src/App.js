@@ -16,7 +16,7 @@ const App = () => {
         {/* <Container> */}
           <Routes>
             <Route path="/" Component={HomeScreen} exact />
-            <Route path="/service/:id" Component={ServiceScreen} />
+            <Route path="/services/:id" Component={ServiceScreen} />
           </Routes>
         {/* </Container> */}
       </main>
