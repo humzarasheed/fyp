@@ -11,11 +11,6 @@ router.get('/', asyncHandler(async (req, res) => {
 
 router.get('/:id', asyncHandler(async (req, res) => {
     const service = await Service.findById(req.params.id);
-    if(service) {
-        res.json(service);
-    } else {
-        res.status(404).json({message: 'Service Not Found.'});
-    }
     res.json(service);
 }));
 

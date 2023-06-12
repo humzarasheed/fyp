@@ -1,10 +1,11 @@
 import { createStore, combineReducers, applyMiddleware } from 'redux';
 import { composeWithDevTools } from 'redux-devtools-extension';
 import thunk from 'redux-thunk';
-import { serviceListReducer } from './reducers/serviceReducers';
+import { serviceDetailsReducer, serviceListReducer } from './reducers/serviceReducers';
 
 const reducer = combineReducers({
     serviceList: serviceListReducer,
+    serviceDetails: serviceDetailsReducer
 });
 
 const initialState = {};

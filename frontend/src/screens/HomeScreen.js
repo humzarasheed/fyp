@@ -4,6 +4,8 @@ import Service from "../components/Service";
 import Slider from "../components/Slider";
 import { useDispatch, useSelector } from "react-redux";
 import { listServices } from "../actions/serviceActions";
+import Loader from "../components/Loader";
+import Message from "../components/Message";
 
 function HomeScreen() {
   const dispatch = useDispatch();
@@ -20,13 +22,13 @@ function HomeScreen() {
       <Slider />
       <h1 className="py-3 text-center mt-5">Our Services</h1>
       {loading ? (
-        <h2>Loading.....</h2>
+        <Loader />
       ) : error ? (
-        <h3>{error}</h3>
+        <Message variant='danger'>{error}</Message>
       ) : (
         <Container>
           <Row>
-            {services.map((service) => (
+            {services?.map((service) => (
               <Col lg="4" xl="4" sm="1" md="2" key={service._id}>
                 <Service service={service} />
               </Col>
