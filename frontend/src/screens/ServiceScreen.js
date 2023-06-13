@@ -22,6 +22,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { listServiceDetails } from "../actions/serviceActions";
 import Loader from "../components/Loader";
 import Message from "../components/Message";
+import { addToCart } from "../actions/cartActions";
 
 function ServiceScreen() {
   const { id } = useParams();
@@ -36,6 +37,7 @@ function ServiceScreen() {
   const [selectedExtras, setSelectedExtras] = useState([]);
   const [showDetailingExtras, setShowDetailingExtras] = useState(false);
   const [showAppointmentForm, setShowAppointmentForm] = useState(false);
+  const [selectedDate, setSelectedDate] = useState(null);
   const [detailingLocation, setDetailingLocation] = useState(null);
   const [latitude, setLatitude] = useState('');
   const [longitude, setLongitude] = useState('null');
@@ -50,8 +52,8 @@ function ServiceScreen() {
     geocoder.geocode({ address: address }, (results, status) => {
       if (status === 'OK') {
         const location = results[0].geometry.location;
-        setLatitude(location.lat());
-        setLongitude(location.lng());
+        setLatitude(location.lat().toFixed(4));
+        setLongitude(location.lng().toFixed(4));
         setDetailingLocation(address);
       } else {
         console.error('Geocode was not successful for the following reason:', status);
@@ -75,6 +77,10 @@ function ServiceScreen() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  const handleDateChange = (date) => {
+    setSelectedDate(date.format('YYYY-MM-DD HH:mm:ss'));
+  };
 
   const handleServiceExtraChange = (index, selectedExtraId) => {
     const updatedRows = [...rows];
@@ -129,6 +135,17 @@ function ServiceScreen() {
     };
     fetchServices();
   }, [dispatch]);
+
+  const handleSaveDetails = (e) => {
+    e.preventDefault();
+    const data = new FormData(e.target);
+    data.append('extras', selectedExtras);
+    data.append('user_id', 1);
+
+    if(data.get('service_id')) {
+      dispatch(addToCart(data));
+    }
+  }
 
   return (
     <>
@@ -200,7 +217,7 @@ function ServiceScreen() {
             <Row className="ps-3 mt-3" ref={scrollRef}>
               <Col md={6}>
                 <h6 className="py-3">Appointment Details</h6>
-                <Form>
+                <Form onSubmit={handleSaveDetails}>
                   <Form.Group
                     as={Row}
                     className="mb-3"
@@ -210,7 +227,7 @@ function ServiceScreen() {
                       Service Name
                     </Form.Label>
                     <Col sm={8}>
-                      <Form.Select>
+                      <Form.Select name="service_id">
                         {services.map((s, index) => (
                           <option
                             key={index}
@@ -233,7 +250,7 @@ function ServiceScreen() {
                       Vehicle Type
                     </Form.Label>
                     <Col sm={8}>
-                      <Form.Select>
+                      <Form.Select name="vehicle_type_id">
                         <option>Select Vehicle Type</option>
                         {vehicle_types.map((type, index) => (
                           <option key={index} value={type._id}>
@@ -254,7 +271,10 @@ function ServiceScreen() {
                     <Col sm={8}>
                       <Datetime
                         id="datetimePicker"
+                        name="appointment_date"
                         inputProps={{ placeholder: "Select Date and Time" }}
+                        onChange={handleDateChange}
+                        value={selectedDate}
                       />
                     </Col>
                   </Form.Group>
@@ -269,6 +289,7 @@ function ServiceScreen() {
                     <Col sm={8}>
                       <GooglePlacesAutocomplete
                         className="form-control"
+                        name="detailing_location"
                         apiKey="AIzaSyCLwLUlZEALsUUhJ0bOmuu_ciYvWnuhsCc"
                         onKeyDown={handlePlaceSelect}
                         onBlur={handlePlaceSelect}
@@ -286,28 +307,28 @@ function ServiceScreen() {
                       <Row className="my-3">
                         <h6 className="text-center">Further Details</h6>
                         <Form.Group as={Col} md={6} className="mt-3" controlId="adress1">
-                          <Form.Control type="text" placeholder="Address Line 1" />
+                          <Form.Control type="text" placeholder="Address Line 1" name="address_1" />
                         </Form.Group>
 
                         <Form.Group as={Col} md={6} className="mt-3" controlId="address2">
-                          <Form.Control type="text" placeholder="Address Line 2" />
+                          <Form.Control type="text" placeholder="Address Line 2" name="address_2" />
                         </Form.Group>
 
                         <Form.Group as={Col} md={6} className="mt-3" controlId="city">
-                          <Form.Control type="text" placeholder="City" />
+                          <Form.Control type="text" placeholder="City" name="city" />
                         </Form.Group>
 
                         <Form.Group as={Col} md={6} className="mt-3" controlId="code">
-                          <Form.Control type="number" placeholder="Postal Code" />
+                          <Form.Control type="number" placeholder="Postal Code" name="postal_code" />
                         </Form.Group>
                         <Form.Group as={Col} md={6} className="mt-3" controlId="latitude">
                           <Form.Label className="fw-bold">Latitude</Form.Label>
-                          <Form.Control type="text" defaultValue={latitude} disabled />
+                          <Form.Control type="text" value={latitude} disabled name="latitude" />
                         </Form.Group>
 
                         <Form.Group as={Col} md={6} className="mt-3" controlId="longitude">
                           <Form.Label className="fw-bold">Longitude</Form.Label>
-                          <Form.Control type="text" defaultValue={longitude} disabled />
+                          <Form.Control type="text" value={longitude} disabled name="longitude" />
                         </Form.Group>
                       </Row>
                       )}
