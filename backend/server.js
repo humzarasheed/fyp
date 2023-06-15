@@ -3,9 +3,12 @@ import dotenv from 'dotenv';
 import colors from 'colors';
 import connectDB from './config/db.js';
 import serviceRoutes from './routes/serviceRoutes.js';
+import userRoutes from './routes/userRoutes.js';
 import { errorHandler, notFound } from './middleware/errorMiddleware.js';
 
 const app = express();
+// to allow users send json data in request
+app.use(express.json());
 
 dotenv.config();
 connectDB();
@@ -15,6 +18,7 @@ app.get('/', (req, res) => {
 });
 
 app.use('/api/services', serviceRoutes);
+app.use('/api/users', userRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
