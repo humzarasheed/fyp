@@ -7,9 +7,21 @@ import {
   Form,
   Button,
 } from "react-bootstrap";
+import { useDispatch, useSelector } from "react-redux";
 import { LinkContainer } from "react-router-bootstrap";
+import { logoutUser } from "../actions/userActions";
 
 const Header = () => {
+
+  const userLogin = useSelector(state => state.userLogin);
+  const { userInfo } = userLogin;
+
+  const dispatch = useDispatch();
+
+  const handleLogout = () => {
+    dispatch(logoutUser());
+  }
+
   return (
     <header>
       <Navbar bg="primary" expand="lg">
@@ -44,11 +56,22 @@ const Header = () => {
                   <i className="fas fa-hand-holding-heart"></i> Get In Touch
                 </Nav.Link>
               </LinkContainer>
-              <LinkContainer to="/login">
-                <Nav.Link>
-                  <i className="fas fa-user "></i> Sign In
-                </Nav.Link>
-              </LinkContainer>
+              {
+                userInfo ? (
+                  <NavDropdown title={userInfo.name} id='userInfo'>
+                    <LinkContainer to="/profile">
+                      <NavDropdown.Item>Profile</NavDropdown.Item>
+                    </LinkContainer>
+                    <NavDropdown.Item onClick={handleLogout}>Logout</NavDropdown.Item>
+                  </NavDropdown>
+                ) : (
+                <LinkContainer to="/login">
+                  <Nav.Link>
+                    <i className="fas fa-user "></i> Sign In
+                  </Nav.Link>
+                </LinkContainer>
+                )
+              }
               {/* <NavDropdown title="Link" id="navbarScrollingDropdown">
                 <NavDropdown.Item href="/action">Action</NavDropdown.Item>
                 <NavDropdown.Divider />
