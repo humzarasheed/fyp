@@ -8,6 +8,7 @@ import HomeScreen from "./screens/HomeScreen";
 import ServiceScreen from "./screens/ServiceScreen";
 import '../src/custom';
 import LoginScreen from "./screens/LoginScreen";
+import RegisterScreen from "./screens/RegisterScreen";
 
 const App = () => {
   return (
@@ -19,6 +20,7 @@ const App = () => {
             <Route path="/" Component={HomeScreen} exact />
             <Route path="/services/:id" Component={ServiceScreen} />
             <Route path="/login" Component={LoginScreen} />
+            <Route path="/register" Component={RegisterScreen} />
           </Routes>
         {/* </Container> */}
       </main>
