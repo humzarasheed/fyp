@@ -7,6 +7,7 @@ import { Container } from "react-bootstrap";
 import HomeScreen from "./screens/HomeScreen";
 import ServiceScreen from "./screens/ServiceScreen";
 import '../src/custom';
+import LoginScreen from "./screens/LoginScreen";
 
 const App = () => {
   return (
@@ -17,6 +18,7 @@ const App = () => {
           <Routes>
             <Route path="/" Component={HomeScreen} exact />
             <Route path="/services/:id" Component={ServiceScreen} />
+            <Route path="/login" Component={LoginScreen} />
           </Routes>
         {/* </Container> */}
       </main>
