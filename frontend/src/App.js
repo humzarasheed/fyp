@@ -3,12 +3,12 @@ import Footer from "./components/Footer";
 
 import { Route, BrowserRouter as Router, Routes } from 'react-router-dom';
 
-import { Container } from "react-bootstrap";
 import HomeScreen from "./screens/HomeScreen";
 import ServiceScreen from "./screens/ServiceScreen";
 import '../src/custom';
 import LoginScreen from "./screens/LoginScreen";
 import RegisterScreen from "./screens/RegisterScreen";
+import ProfileScreen from "./screens/ProfileScreen";
 
 const App = () => {
   return (
@@ -21,6 +21,7 @@ const App = () => {
             <Route path="/services/:id" Component={ServiceScreen} />
             <Route path="/login" Component={LoginScreen} />
             <Route path="/register" Component={RegisterScreen} />
+            <Route path="/profile" Component={ProfileScreen} />
           </Routes>
         {/* </Container> */}
       </main>
