@@ -1,4 +1,4 @@
-import { CART_ADD_SERVICE, CART_REMOVE_SERVICE } from "../constants/cartConstants";
+import { CART_ADD_DETAILING_LOCATION, CART_ADD_SERVICE, CART_REMOVE_SERVICE } from "../constants/cartConstants";
 
 export const cartReducer = (state = { cartItems: [] }, action) => {
     switch(action.type) {
@@ -17,6 +17,11 @@ export const cartReducer = (state = { cartItems: [] }, action) => {
                     ...state,
                     cartItems: [...state.cartItems, item]
                 }
+            }
+        case CART_ADD_DETAILING_LOCATION: 
+            return {
+                ...state,
+                detailingLocation: action.payload
             }
         default:
             return state;

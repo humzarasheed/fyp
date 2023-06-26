@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 // import services from "../services";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import {
   Button,
   Col,
@@ -25,6 +25,7 @@ import Message from "../components/Message";
 import { addToCart } from "../actions/cartActions";
 
 function ServiceScreen() {
+  let navigate = useNavigate();
   const { id } = useParams();
   // const [ service, setService ] = useState({});
   const dispatch = useDispatch();
@@ -92,10 +93,10 @@ function ServiceScreen() {
     setRows([...rows, ""]);
   };
 
-  const handleExtraRowChange = (selectedExtraId) => {
+  const handleExtraRowChange = (selectedExtra) => {
     setSelectedExtras((prevSelectedExtras) => {
-      if (selectedExtraId) {
-        return [...prevSelectedExtras, selectedExtraId];
+      if (selectedExtra.id) {
+        return [...prevSelectedExtras, selectedExtra];
       } else {
         return prevSelectedExtras;
       }
@@ -134,16 +135,17 @@ function ServiceScreen() {
       setServices(data);
     };
     fetchServices();
-  }, [dispatch]);
+  }, [dispatch, id]);
 
   const handleSaveDetails = (e) => {
     e.preventDefault();
     const data = new FormData(e.target);
-    data.append('extras', selectedExtras);
+    data.append('extras', JSON.stringify(selectedExtras));
     data.append('user_id', 1);
 
     if(data.get('service_id')) {
       dispatch(addToCart(data));
+      navigate('/login?redirect=checkout');
     }
   }
 
@@ -229,6 +231,7 @@ function ServiceScreen() {
                     <Col sm={8}>
                       <Form.Select name="service_id">
                         {services.map((s, index) => (
+                          <>
                           <option
                             key={index}
                             defaultValue={service?._id === s._id}
@@ -236,6 +239,9 @@ function ServiceScreen() {
                           >
                             {s.name}
                           </option>
+                          <Form.Control type="hidden" value={s.name} name="service_name" />
+                          <Form.Control type="hidden" value={s.image} name="service_image" />
+                          </>
                         ))}
                       </Form.Select>
                     </Col>
@@ -253,9 +259,12 @@ function ServiceScreen() {
                       <Form.Select name="vehicle_type_id">
                         <option>Select Vehicle Type</option>
                         {vehicle_types.map((type, index) => (
+                          <>
                           <option key={index} value={type._id}>
                             {type.name}
                           </option>
+                          <Form.Control type="hidden" value={type.name} name="vehicle_type" />
+                          </>
                         ))}
                       </Form.Select>
                     </Col>
@@ -323,12 +332,12 @@ function ServiceScreen() {
                         </Form.Group>
                         <Form.Group as={Col} md={6} className="mt-3" controlId="latitude">
                           <Form.Label className="fw-bold">Latitude</Form.Label>
-                          <Form.Control type="text" value={latitude} disabled name="latitude" />
+                          <Form.Control type="text" value={latitude} readOnly name="latitude" />
                         </Form.Group>
 
                         <Form.Group as={Col} md={6} className="mt-3" controlId="longitude">
                           <Form.Label className="fw-bold">Longitude</Form.Label>
-                          <Form.Control type="text" value={longitude} disabled name="longitude" />
+                          <Form.Control type="text" value={longitude} readOnly name="longitude" />
                         </Form.Group>
                       </Row>
                       )}

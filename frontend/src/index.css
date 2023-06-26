@@ -380,3 +380,10 @@ a {
 .addButton {
   font-size: 13px !important;
 }
+
+.form-check-input {
+  margin-left: 0px !important;
+}
+.form-check-label {
+  margin-left: 10px !important;
+}

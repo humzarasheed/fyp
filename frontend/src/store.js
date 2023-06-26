@@ -16,11 +16,13 @@ const reducer = combineReducers({
 });
 
 const cartItemsFromLocalStorage = localStorage.getItem('cartItems') ? JSON.parse(localStorage.getItem('cartItems')) : [];
+const detailingLocationFromLocalStorage = localStorage.getItem('detailingLocation') ? JSON.parse(localStorage.getItem('detailingLocation')) : null;
 const userInfoFromLocalStorage = localStorage.getItem('userInfo') ? JSON.parse(localStorage.getItem('userInfo')) : null;
 
 const initialState = {
     cart: {
-        cartItems: cartItemsFromLocalStorage
+        cartItems: cartItemsFromLocalStorage,
+        detailingLocation: detailingLocationFromLocalStorage
     },
     userLogin: { userInfo: userInfoFromLocalStorage },
 };

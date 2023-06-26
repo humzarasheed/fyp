@@ -16,9 +16,12 @@ function DetailingExtraRow({
     (s) => s._id === selectedExtraId
   )?.name;
   const handleOnChange = (event) => {
-    const selectedExtraId = event.target.value;
-    handleServiceExtraChange(selectedExtraId);
-    onExtraChange(selectedExtraId);
+    const selectedOption = event.target.options[event.target.selectedIndex];
+    const id = selectedOption.value;
+    const name = selectedOption.getAttribute('data-name');
+    const price = selectedOption.getAttribute('data-price');
+    handleServiceExtraChange(id);
+    onExtraChange({id, name, price});
   };
   const handleDelete = (id) => {
     onDelete(id);
@@ -33,7 +36,7 @@ function DetailingExtraRow({
             <option value="">Select a service extra</option>
           )}
           {filteredExtras.map((s) => (
-            <option key={s._id} value={s._id}>
+            <option key={s._id} value={s._id} data-name={s.name} data-price={s.price}>
               {s.name}
             </option>
           ))}

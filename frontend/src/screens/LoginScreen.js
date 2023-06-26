@@ -13,7 +13,7 @@ function LoginScreen() {
   const [password, setPassword] = useState("");
 
   const location = useLocation();
-  const redirect = location.search ? location.search.split('=')[1] : '/';
+  const redirect = location.search ? location.search.split('=')[1] : '';
 
   const dispatch = useDispatch();
   const userLogin = useSelector(state => state.userLogin);
@@ -22,7 +22,7 @@ function LoginScreen() {
 
   useEffect(() => {
     if(userInfo) {
-      navigate(redirect);
+      navigate(`/${redirect}`);
     }
   }, [navigate, userInfo, redirect]);
 

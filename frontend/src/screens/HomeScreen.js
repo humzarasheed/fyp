@@ -6,6 +6,10 @@ import { useDispatch, useSelector } from "react-redux";
 import { listServices } from "../actions/serviceActions";
 import Loader from "../components/Loader";
 import Message from "../components/Message";
+import { ToastContainer, toast } from 'react-toastify';
+
+import 'react-toastify/dist/ReactToastify.css';
+import { useLocation } from "react-router-dom";
 
 function HomeScreen() {
   const dispatch = useDispatch();
@@ -13,12 +17,19 @@ function HomeScreen() {
   const serviceList = useSelector((state) => state.serviceList);
   const { loading, services, error } = serviceList;
 
+  const location = useLocation();
+  let type = location.search ? location.search.split('=')[1] : '';
+
   useEffect(() => {
+    if(type === 'empty_cart') {
+      toast.info('Select a Service to proceed to checkout!');
+    }
     dispatch(listServices());
-  }, [dispatch]);
+  }, [dispatch, type]);
 
   return (
     <>
+    <ToastContainer />
       <Slider />
       <h1 className="py-3 text-center mt-5">Our Services</h1>
       {loading ? (
