@@ -14,24 +14,42 @@ const bookingSchema = new mongoose.Schema(
     },
     bookingExtras: [
       {
-        extra: {
-          type: mongoose.Schema.Types.ObjectId,
+        id: {
+          // type: mongoose.Schema.Types.ObjectId,
+          type: Number,
           required: true,
           ref: "Extra",
         },
       },
     ],
+    servicePrice: {
+      type: Number,
+      default: 0.0,
+    },
+    extrasPrice: {
+      type: Number,
+      default: 0.0,
+    },
+    transportationFee: {
+      type: Number,
+      default: 0.0,
+    },
+    remoteLocationFee: {
+      type: Number,
+      default: 0.0,
+    },
     totalPrice: {
       type: Number,
       default: 0.0,
     },
     detailingLocation: {
-      type: String,
-      required: true,
-    //   address: { type: String, required: true },
-    //   city: { type: String, required: true },
-    //   postalCode: { type: String, required: true },
-    //   country: { type: String, required: true },
+      location: { type: String, required: true },
+      address_1: { type: String, required: false },
+      address_2: { type: String, required: false },
+      city: { type: String, required: false },
+      postalCode: { type: String, required: false },
+      latitude: { type: String, required: false },
+      longitude: { type: String, required: false },
     },
   },
   {

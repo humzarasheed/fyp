@@ -1,12 +1,14 @@
 import React, { useEffect, useState } from "react";
 import { Button, Card, Col, Container, Form, Image, ListGroup, Row } from "react-bootstrap";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import Message from "../components/Message";
 import MapContainer from "../components/MapContainer";
+import { createBooking } from "../actions/bookingActions";
 
 const CheckoutScreen = () => {
   let navigate = useNavigate();
+  const dispatch = useDispatch();
 
   const userLogin = useSelector((state) => state.userLogin);
   const { userInfo } = userLogin;
@@ -24,22 +26,35 @@ const CheckoutScreen = () => {
 
   // Payment Method
   const [paymentMethod, setPaymentMethod] = useState('jazzcash');
-
-  const handlePaymentMethod = (e) => {
-    setPaymentMethod(e.target.value);
-    cart.paymentMethod = paymentMethod;
-  }
   
+  const bookingCreate = useSelector(state => state.bookingCreate);
+  const { booking, success, error } = bookingCreate; 
+
   useEffect(() => {
     if (!userInfo) {
       navigate("/login?redirect=checkout");
     } else if (cartItems.length === 0) {
       navigate("/?=empty_cart");
     }
-  }, [navigate, userInfo, cartItems]);
+
+    if(success) {
+      navigate(`/order/${booking._id}`)
+    }
+    // eslint-disable-next-line
+  }, [navigate, userInfo, cartItems, success]); 
 
   const handleConfirmBooking = () => {
-    console.log('working');
+    dispatch(createBooking({
+      service: cartItems[0]?.service_id,
+      bookingExtras: JSON.parse(cartItems[0]?.extras),
+      detailingLocation: detailingLocation,
+      paymentMethod: paymentMethod,
+      servicePrice: cart.servicePrice,
+      extrasPrice: cart.extrasPrice,
+      transportationFee: cart.transportationFee,
+      remoteLocationFee: cart.remoteLocationFee,
+      totalPrice: cart.totalPrice
+    }));
   }
 
   return (
@@ -114,8 +129,8 @@ const CheckoutScreen = () => {
                   <Form.Label as='legend'>Select Payment Method</Form.Label>
                 </Form.Group>
                 <Col>
-                    <Form.Check type='radio' label='JazzCash' id="jazzcash" name='paymentmethod' value='jazzcash' checked onChange={handlePaymentMethod}></Form.Check>
-                    <Form.Check type='radio' label='PayPal or Credit Card' id="paypal" name='paymentmethod' value='paypal' onChange={handlePaymentMethod}></Form.Check>
+                    <Form.Check type='radio' label='JazzCash' id="jazzcash" name='paymentmethod' value='jazzcash' checked onChange={(e) => setPaymentMethod(e.target.value)}></Form.Check>
+                    <Form.Check type='radio' label='PayPal or Credit Card' id="paypal" name='paymentmethod' value='paypal' onChange={(e) => setPaymentMethod(e.target.value)}></Form.Check>
                 </Col>
               </ListGroup.Item>
               <ListGroup.Item>
@@ -151,6 +166,9 @@ const CheckoutScreen = () => {
                         <Col>Total</Col>
                         <Col>{cart.totalPrice} PKR</Col>
                       </Row>
+                    </ListGroup.Item>
+                    <ListGroup.Item>
+                      {error && <Message variant='danger'>{error}</Message>}
                     </ListGroup.Item>
                     <ListGroup.Item>
                       <Button type='button' className='btn-block' onClick={handleConfirmBooking}>Confirm Booking</Button>
