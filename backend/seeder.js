@@ -6,18 +6,22 @@ import User from "./models/User.js";
 import users from "./data/users.js";
 import services from "./data/services.js";
 import colors from 'colors';
+import extras from "./data/extras.js";
+import Extra from "./models/Extra.js";
 
 dotenv.config();
 connectDB();
 
 const importData = async () => {
     try {
-        await Booking.deleteMany();
-        await Service.deleteMany();
         await User.deleteMany();
+        await Service.deleteMany();
+        await Extra.deleteMany();
+        await Booking.deleteMany();
 
         await User.insertMany(users);
         await Service.insertMany(services);
+        await Extra.insertMany(extras);
 
         console.log(`Database seeding completed successfully!`.green.inverse);
         process.exit();
@@ -29,9 +33,10 @@ const importData = async () => {
 
 const destroyData = async () => {
     try {
-        await Booking.deleteMany();
-        await Service.deleteMany();
         await User.deleteMany();
+        await Service.deleteMany();
+        await Extra.deleteMany();
+        await Booking.deleteMany();
 
         console.log(`Database truncated!`.red.inverse);
         process.exit();

@@ -16,10 +16,11 @@ const CheckoutScreen = () => {
   const cart = useSelector((state) => state.cart);
   const { cartItems } = cart;
   const { detailingLocation } = cart;
+  const bookingExtras = cartItems[0]?.extras === '[]' || cartItems[0]?.extras === undefined ? [] : JSON.parse(cartItems[0]?.extras);
 
   // Calculate prices
   cart.servicePrice = 5000;
-  cart.extrasPrice = cartItems[0]?.extras === '[]' || cartItems[0]?.extras === undefined ? 0 : JSON.parse(cartItems[0]?.extras).reduce((acc, item) => acc + parseFloat(item.price), 0);
+  cart.extrasPrice = bookingExtras.length > 0 && bookingExtras.reduce((acc, item) => acc + parseFloat(item.price), 0);
   cart.transportationFee = cart.servicePrice > 3000 ? 0 : 500 ;
   cart.remoteLocationFee = cart.servicePrice > 3000 ? 0 : 500 ;
   cart.totalPrice = Number(cart.servicePrice) + Number(cart.extrasPrice) + Number(cart.transportationFee) + Number(cart.remoteLocationFee);
@@ -46,8 +47,15 @@ const CheckoutScreen = () => {
   const handleConfirmBooking = () => {
     dispatch(createBooking({
       service: cartItems[0]?.service_id,
-      bookingExtras: JSON.parse(cartItems[0]?.extras),
+      bookingExtras: bookingExtras.map(({
+        id: extra,
+        ...rest
+      }) => ({
+        extra,
+        ...rest
+      })),
       detailingLocation: detailingLocation,
+      dateTime: cartItems[0]?.dateTime,
       paymentMethod: paymentMethod,
       servicePrice: cart.servicePrice,
       extrasPrice: cart.extrasPrice,
@@ -106,12 +114,12 @@ const CheckoutScreen = () => {
               </ListGroup.Item>
               <ListGroup.Item>
               <h4 className="mt-2">Service Extras</h4>
-              {cartItems[0]?.extras === '[]' || cartItems[0]?.extras === undefined ? (
+              {bookingExtras.length === 0 ? (
                 <Message>No Extras Added</Message>
               ) : (
                 <>
                 <ol style={{ listStyleType: 'circle' }}>
-                  {JSON.parse(cartItems[0]?.extras).map((item, index) => (
+                  {bookingExtras.map((item, index) => (
                     <li className="ps-0" key={index}>
                       <strong>{item.name}</strong> {item.price} <br />
                     </li>

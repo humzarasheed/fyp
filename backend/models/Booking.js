@@ -14,9 +14,10 @@ const bookingSchema = new mongoose.Schema(
     },
     bookingExtras: [
       {
-        id: {
-          // type: mongoose.Schema.Types.ObjectId,
-          type: Number,
+        name: { type: String, required: true},
+        price: { type: Number, required: true},
+        extra: {
+          type: mongoose.Schema.Types.ObjectId,
           required: true,
           ref: "Extra",
         },
@@ -51,6 +52,10 @@ const bookingSchema = new mongoose.Schema(
       latitude: { type: String, required: false },
       longitude: { type: String, required: false },
     },
+    dateTime: {
+      type: String,
+      required: true
+    }
   },
   {
     timestamps: true,

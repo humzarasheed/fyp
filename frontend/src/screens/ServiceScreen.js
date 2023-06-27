@@ -16,7 +16,6 @@ import Datetime from "react-datetime";
 import "react-datetime/css/react-datetime.css";
 import GooglePlacesAutocomplete from "react-google-autocomplete";
 import DetailingExtraRow from "../components/DetailingExtraRow";
-import extras from "../extras";
 import axios from "axios";
 import { useDispatch, useSelector } from "react-redux";
 import { listServiceDetails } from "../actions/serviceActions";
@@ -32,6 +31,7 @@ function ServiceScreen() {
   const serviceDetails = useSelector((state) => state.serviceDetails);
   const { loading, service, error } = serviceDetails;
   const [services, setServices] = useState([]);
+  const [extras, setExtras] = useState([]);
   const scrollRef = useRef(null);
   // Service Extras rows
   const [rows, setRows] = useState([""]);
@@ -80,7 +80,7 @@ function ServiceScreen() {
   }, []);
 
   const handleDateChange = (date) => {
-    setSelectedDate(date.format('YYYY-MM-DD HH:mm:ss'));
+    setSelectedDate(date);
   };
 
   const handleServiceExtraChange = (index, selectedExtraId) => {
@@ -134,14 +134,19 @@ function ServiceScreen() {
       const { data } = await axios.get("/api/services");
       setServices(data);
     };
+    const fetchExtras = async () => {
+      const { data } = await axios.get("/api/extras");
+      setExtras(data);
+    };
     fetchServices();
+    fetchExtras();
   }, [dispatch, id]);
 
   const handleSaveDetails = (e) => {
     e.preventDefault();
     const data = new FormData(e.target);
     data.append('extras', JSON.stringify(selectedExtras));
-    data.append('user_id', 1);
+    data.append('appointment_date', selectedDate.format('DD-MM-YYYY HH:mm A'));
 
     if(data.get('service_id')) {
       dispatch(addToCart(data));
