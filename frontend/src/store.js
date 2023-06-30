@@ -4,7 +4,7 @@ import thunk from 'redux-thunk';
 import { serviceDetailsReducer, serviceListReducer } from './reducers/serviceReducers';
 import { cartReducer } from './reducers/cartReducers';
 import { userDetailsReducer, userLoginReducer, userRegisterReducer, userUpdateProfileReducer } from './reducers/userReducers';
-import { bookingCreateReducer } from './reducers/bookingReducers';
+import { bookingCreateReducer, bookingDetailsReducer } from './reducers/bookingReducers';
 
 const reducer = combineReducers({
     serviceList: serviceListReducer,
@@ -14,7 +14,8 @@ const reducer = combineReducers({
     userRegister: userRegisterReducer,
     userDetails: userDetailsReducer,
     updateProfile: userUpdateProfileReducer,
-    bookingCreate: bookingCreateReducer
+    bookingCreate: bookingCreateReducer,
+    bookingDetails: bookingDetailsReducer
 });
 
 const cartItemsFromLocalStorage = localStorage.getItem('cartItems') ? JSON.parse(localStorage.getItem('cartItems')) : [];

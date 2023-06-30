@@ -39,7 +39,7 @@ const CheckoutScreen = () => {
     }
 
     if(success) {
-      navigate(`/order/${booking._id}`)
+      navigate(`/bookings/${booking._id}`)
     }
     // eslint-disable-next-line
   }, [navigate, userInfo, cartItems, success]); 

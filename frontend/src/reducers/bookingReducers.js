@@ -1,4 +1,4 @@
-import { BOOKING_CREATE_FAIL, BOOKING_CREATE_REQUEST, BOOKING_CREATE_SUCCESS } from "../constants/bookingConstants";
+import { BOOKING_CREATE_FAIL, BOOKING_CREATE_REQUEST, BOOKING_CREATE_SUCCESS, BOOKING_DETAILS_FAIL, BOOKING_DETAILS_REQUEST, BOOKING_DETAILS_SUCCESS } from "../constants/bookingConstants";
 
 export const bookingCreateReducer = (state = {}, action) => {
     switch (action.type) {
@@ -12,3 +12,16 @@ export const bookingCreateReducer = (state = {}, action) => {
             return state;
     }
 }
+
+export const bookingDetailsReducer = (state = { loading:true, bookingExtras: [], detailingLocation: {} }, action) => {
+    switch(action.type) {
+        case BOOKING_DETAILS_REQUEST: 
+            return  { loading: true, ...state };
+        case BOOKING_DETAILS_SUCCESS:
+            return { loading: false, booking: action.payload };
+        case BOOKING_DETAILS_FAIL:
+            return { loading: false, error: action.payload };
+        default: 
+            return state;
+    }
+} 
