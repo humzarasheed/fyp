@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Button,
   Card,
@@ -13,8 +13,11 @@ import { useDispatch, useSelector } from "react-redux";
 import { useNavigate, useParams } from "react-router-dom";
 import Message from "../components/Message";
 import MapContainer from "../components/MapContainer";
-import { getBookingById } from "../actions/bookingActions";
+import { getBookingById, payForBooking } from "../actions/bookingActions";
 import Loader from "../components/Loader";
+import { PayPalButton } from "react-paypal-button-v2";
+import axios from "axios";
+import { BOOKING_PAY_RESET } from "../constants/bookingConstants";
 
 const BookingScreen = () => {
   const { id } = useParams();
@@ -22,18 +25,48 @@ const BookingScreen = () => {
   let navigate = useNavigate();
   const dispatch = useDispatch();
 
+  const [sdkReady, setSdkReady] = useState(false);
+
   const userLogin = useSelector((state) => state.userLogin);
   const { userInfo } = userLogin;
 
   const bookingDetails = useSelector((state) => state.bookingDetails);
   const { loading, booking, error } = bookingDetails;
 
+  const bookingPay = useSelector((state) => state.bookingPay);
+  const { loading:payLoading, success:paySuccess } = bookingPay;
+
   useEffect(() => {
     if (!userInfo) {
       navigate("/login?redirect=checkout");
     }
-    dispatch(getBookingById(id));
-  }, [navigate, userInfo, dispatch, id]);
+    const addPaypalScript = async () => {
+      const { data } = await axios.get("/api/config/paypal");
+      const script = document.createElement('script');
+      script.type = 'text/javascript';
+      script.src = `https://www.paypal.com/sdk/js?client-id=${data}`;
+      script.async = true;
+      script.onload = () => {
+        setSdkReady(true);
+      }
+      document.body.appendChild(script);
+    }
+    if(!booking || paySuccess) {
+      dispatch({ type: BOOKING_PAY_RESET });
+      dispatch(getBookingById(id));
+    } else if(!booking?.transaction?.isPaid) {
+      if(!window.paypal) {
+        addPaypalScript();
+      } else {
+        setSdkReady(true);
+      }
+    }
+  }, [navigate, userInfo, dispatch, id, paySuccess, booking]);
+
+  const successPaymentHandler = (paymentResult) => {
+    console.log(paymentResult);
+    dispatch(payForBooking(booking?.transaction?._id, paymentResult))
+  }
 
   return loading ? (
     <Loader />
@@ -154,6 +187,14 @@ const BookingScreen = () => {
                         <Col>{booking.totalPrice} PKR</Col>
                       </Row>
                     </ListGroup.Item>
+                    {!booking?.transaction?.isPaid && (
+                      <ListGroup.Item>
+                        {payLoading && <Loader />}
+                        {!sdkReady ? (<Loader />) : (
+                          <PayPalButton amount={booking.totalPrice} onSuccess={successPaymentHandler} />
+                        )}
+                      </ListGroup.Item>
+                    )}
                   </ListGroup>
                 </Card>
               </ListGroup.Item>

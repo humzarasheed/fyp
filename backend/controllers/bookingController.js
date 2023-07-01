@@ -58,4 +58,24 @@ const getBookingById = asyncHandler(async (req, res) => {
   }
 });
 
-export { createBooking, getBookingById };
+const updateTransaction = asyncHandler(async (req, res) => {
+  const transaction = await Transaction.findById(req.params.id);
+
+  if(transaction) {
+    transaction.isPaid = true;
+    transaction.paymentResult = {
+      id: req.body.id,
+      status: req.body.status,
+      update_time: req.body.update_time,
+      email_address: req.body.email_address
+    };
+
+    const updatedTransaction = await transaction.save();
+    res.json(updatedTransaction)
+  } else {
+    res.status(404);
+    throw new Error("Transaction not found")
+  }
+});
+
+export { createBooking, getBookingById, updateTransaction };
