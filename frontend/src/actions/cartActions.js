@@ -1,4 +1,3 @@
-import axios from "axios"
 import { CART_ADD_DETAILING_LOCATION, CART_ADD_SERVICE } from "../constants/cartConstants";
 
 export const addToCart = (data) => async (dispatch, getState) => {
