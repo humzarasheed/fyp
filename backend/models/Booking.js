@@ -19,8 +19,8 @@ const bookingSchema = new mongoose.Schema(
     },
     bookingExtras: [
       {
-        name: { type: String, required: true},
-        price: { type: Number, required: true},
+        name: { type: String, required: true },
+        price: { type: Number, required: true },
         extra: {
           type: mongoose.Schema.Types.ObjectId,
           required: true,
@@ -59,8 +59,13 @@ const bookingSchema = new mongoose.Schema(
     },
     dateTime: {
       type: String,
-      required: true
-    }
+      required: true,
+    },
+    transaction: {
+      type: mongoose.Schema.Types.ObjectId,
+      required: true,
+      ref: "Transaction",
+    },
   },
   {
     timestamps: true,

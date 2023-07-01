@@ -2,11 +2,6 @@ import mongoose from "mongoose";
 
 const transactionSchema = new mongoose.Schema(
   {
-    booking: {
-        type: mongoose.Schema.Types.ObjectId,
-        required: true,
-        ref: 'Booking'
-    },
     paymentMethod: {
         type: String,
         required: true

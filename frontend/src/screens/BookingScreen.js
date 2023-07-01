@@ -114,8 +114,11 @@ const BookingScreen = () => {
               </ListGroup.Item>
               <ListGroup.Item>
                 <h4 className="mt-2">Payment Method</h4>
-                <strong>Method: </strong>
-                
+                <p>
+                  <strong>Method: </strong>
+                  {booking?.transaction?.paymentMethod}
+                </p>
+                {booking?.transaction?.isPaid ? <Message variant='success'>Paid</Message> : <Message variant='danger'>Not Paid</Message>}
               </ListGroup.Item>
               <ListGroup.Item>
                 <h4 className="mt-2">Booking Summary</h4>
