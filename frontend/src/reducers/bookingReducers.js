@@ -16,7 +16,7 @@ export const bookingCreateReducer = (state = {}, action) => {
 export const bookingDetailsReducer = (state = { loading:true, bookingExtras: [], detailingLocation: {} }, action) => {
     switch(action.type) {
         case BOOKING_DETAILS_REQUEST: 
-            return  { loading: true, ...state };
+            return  { ...state, loading: true };
         case BOOKING_DETAILS_SUCCESS:
             return { loading: false, booking: action.payload };
         case BOOKING_DETAILS_FAIL:

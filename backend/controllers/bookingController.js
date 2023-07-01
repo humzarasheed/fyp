@@ -4,6 +4,7 @@ import asyncHandler from "express-async-handler";
 const createBooking = asyncHandler(async (req, res) => {
   const {
     service,
+    vehicleType,
     bookingExtras,
     detailingLocation,
     dateTime,
@@ -21,6 +22,7 @@ const createBooking = asyncHandler(async (req, res) => {
     const booking = new Booking({
         user: req.user._id,
         service,
+        vehicleType,
         bookingExtras,
         detailingLocation,
         dateTime,
@@ -38,7 +40,7 @@ const createBooking = asyncHandler(async (req, res) => {
 });
 
 const getBookingById = asyncHandler(async (req, res) => {
-  const booking = await Booking.findById(req.params.id).populate('user', 'name email').populate('service', 'name image');
+  const booking = await Booking.findById(req.params.id).populate('user', 'name email phone').populate('service', 'name image').populate('vehicleType', 'name');
   if(booking) {
     res.json(booking);
   } else {

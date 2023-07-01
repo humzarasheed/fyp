@@ -11,7 +11,6 @@ import {
   Row,
 } from "react-bootstrap";
 import Rating from "../components/Rating";
-import vehicle_types from "../vehicle_types";
 import Datetime from "react-datetime";
 import "react-datetime/css/react-datetime.css";
 import GooglePlacesAutocomplete from "react-google-autocomplete";
@@ -32,6 +31,7 @@ function ServiceScreen() {
   const { loading, service, error } = serviceDetails;
   const [services, setServices] = useState([]);
   const [extras, setExtras] = useState([]);
+  const [vehicleTypes, setVehicleTypes] = useState([]);
   const scrollRef = useRef(null);
   // Service Extras rows
   const [rows, setRows] = useState([""]);
@@ -138,8 +138,13 @@ function ServiceScreen() {
       const { data } = await axios.get("/api/extras");
       setExtras(data);
     };
+    const fetchVehicleTypes = async () => {
+      const { data } = await axios.get("/api/vehicle_types");
+      setVehicleTypes(data);
+    };
     fetchServices();
     fetchExtras();
+    fetchVehicleTypes();
   }, [dispatch, id]);
 
   const handleSaveDetails = (e) => {
@@ -263,7 +268,7 @@ function ServiceScreen() {
                     <Col sm={8}>
                       <Form.Select name="vehicle_type_id">
                         <option>Select Vehicle Type</option>
-                        {vehicle_types.map((type, index) => (
+                        {vehicleTypes.map((type, index) => (
                           <>
                           <option key={index} value={type._id}>
                             {type.name}

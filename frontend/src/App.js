@@ -11,6 +11,7 @@ import RegisterScreen from "./screens/RegisterScreen";
 import ProfileScreen from "./screens/ProfileScreen";
 import CheckoutScreen from "./screens/CheckoutScreen";
 import ScrollToTop from "./components/ScrollToTop";
+import BookingScreen from "./screens/BookingScreen";
 
 const App = () => {
   return (
@@ -26,6 +27,7 @@ const App = () => {
             <Route path="/register" Component={RegisterScreen} />
             <Route path="/profile" Component={ProfileScreen} />
             <Route path="/checkout" Component={CheckoutScreen} />
+            <Route path="/bookings/:id" Component={BookingScreen} />
           </Routes>
         {/* </Container> */}
       </main>

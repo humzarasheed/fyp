@@ -47,6 +47,7 @@ const CheckoutScreen = () => {
   const handleConfirmBooking = () => {
     dispatch(createBooking({
       service: cartItems[0]?.service_id,
+      vehicleType: cartItems[0]?.vehicle_id,
       bookingExtras: bookingExtras.map(({
         id: extra,
         ...rest

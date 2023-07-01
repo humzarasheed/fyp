@@ -12,6 +12,11 @@ const bookingSchema = new mongoose.Schema(
       required: true,
       ref: "Service",
     },
+    vehicleType: {
+      type: mongoose.Schema.Types.ObjectId,
+      required: true,
+      ref: "VehicleType",
+    },
     bookingExtras: [
       {
         name: { type: String, required: true},
@@ -48,7 +53,7 @@ const bookingSchema = new mongoose.Schema(
       address_1: { type: String, required: false },
       address_2: { type: String, required: false },
       city: { type: String, required: false },
-      postalCode: { type: String, required: false },
+      postal_code: { type: String, required: false },
       latitude: { type: String, required: false },
       longitude: { type: String, required: false },
     },

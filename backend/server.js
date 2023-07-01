@@ -6,6 +6,7 @@ import serviceRoutes from './routes/serviceRoutes.js';
 import extrasRoutes from './routes/extrasRoutes.js';
 import userRoutes from './routes/userRoutes.js';
 import bookingRoutes from './routes/bookingRoutes.js';
+import vehicleTypeRoutes from './routes/vehicleTypeRoutes.js';
 import { errorHandler, notFound } from './middleware/errorMiddleware.js';
 
 const app = express();
@@ -21,6 +22,7 @@ app.get('/', (req, res) => {
 
 app.use('/api/services', serviceRoutes);
 app.use('/api/extras', extrasRoutes);
+app.use('/api/vehicle_types', vehicleTypeRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/bookings', bookingRoutes);
 
