@@ -1,10 +1,13 @@
 import React, { useEffect, useState } from "react";
-import { Button, Col, Container, Form, Row } from "react-bootstrap";
+import { Button, Col, Container, Form, Row, Table } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { getUserDetails, updateUserProfile } from "../actions/userActions";
 import Message from "../components/Message";
 import Loader from "../components/Loader";
+import { getUserBookings } from "../actions/bookingActions";
+import { LinkContainer } from "react-router-bootstrap";
+import moment from "moment";
 
 function ProfileScreen() {
   let navigate = useNavigate();
@@ -25,12 +28,20 @@ function ProfileScreen() {
   const updateProfile = useSelector((state) => state.updateProfile);
   const { success } = updateProfile;
 
+  const userBookings = useSelector((state) => state.userBookings);
+  const {
+    loading: bookingLoading,
+    bookings,
+    error: bookingError,
+  } = userBookings;
+
   useEffect(() => {
     if (!userInfo) {
       navigate("/login");
     } else {
       if (!user.name) {
         dispatch(getUserDetails("profile"));
+        dispatch(getUserBookings());
       } else {
         setName(user.name);
         setEmail(user.email);
@@ -44,7 +55,7 @@ function ProfileScreen() {
       setMessage("Passwords do not match!");
     } else {
       setMessage(null);
-      dispatch(updateUserProfile({id: user._id, name, email, password}));
+      dispatch(updateUserProfile({ id: user._id, name, email, password }));
     }
   };
 
@@ -55,7 +66,9 @@ function ProfileScreen() {
           <h2>User Profile</h2>
           {message && <Message variant="danger">{message}</Message>}
           {error && <Message variant="danger">{error}</Message>}
-          {success && <Message variant="success">Profile Updated Successfully!</Message>}
+          {success && (
+            <Message variant="success">Profile Updated Successfully!</Message>
+          )}
           {loading && <Loader />}
           <Form onSubmit={submitHandler} className="mt-5">
             <Form.Group controlId="name">
@@ -89,7 +102,9 @@ function ProfileScreen() {
             </Form.Group>
 
             <Form.Group controlId="confirmPassword" className="mt-3">
-              <Form.Label className="fw-semibold">Confirm Password: </Form.Label>
+              <Form.Label className="fw-semibold">
+                Confirm Password:{" "}
+              </Form.Label>
               <Form.Control
                 type="password"
                 placeholder="Re Enter Password"
@@ -104,7 +119,47 @@ function ProfileScreen() {
           </Form>
         </Col>
         <Col md={8}>
-          <h2>My Orders</h2>
+          <h2>My Bookings</h2>
+          {bookingLoading ? (
+            <Loader />
+          ) : bookingError ? (
+            <Message variant="danger">{bookingError}</Message>
+          ) : (
+            <Table striped bordered hover responsive className="table-sm">
+              <thead className="text-center text-bg-dark">
+                <tr>
+                  {/* <th>ID</th> */}
+                  <th>Sr. No</th>
+                  <th>Service</th>
+                  <th>Date Time</th>
+                  <th>Location</th>
+                  <th>Total Price</th>
+                  <th>Payment Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                {bookings.map((booking, index) => (
+                  <tr key={booking._id}>
+                    {/* <td className="p-2">{booking._id}</td> */}
+                    <td className="p-2">{index + 1}</td>
+                    <td className="p-2">{booking.service?.name}</td>
+                    <td className="p-2">{moment(booking.createdAt).format('MMMM d, YYYY h:mma')}</td>
+                    <td className="p-2">{booking.detailingLocation.location}</td>
+                    <td className="p-2">{booking.totalPrice}</td>
+                    <td className="p-2">{booking.transaction?.isPaid ? 'Paid' : 'Not Paid'}</td>
+                    <td className="p-2">
+                      <LinkContainer to={`/bookings/${booking._id}`}>
+                        <Button className="btn-sm btn-dark text-light">
+                          View Details
+                        </Button>
+                      </LinkContainer>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </Table>
+          )}
         </Col>
       </Row>
     </Container>

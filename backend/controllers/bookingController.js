@@ -58,6 +58,11 @@ const getBookingById = asyncHandler(async (req, res) => {
   }
 });
 
+const getUserBookings = asyncHandler(async (req, res) => {
+  const bookings = await Booking.find({ user: req.user._id }).populate('service', 'name').populate('transaction', 'isPaid');
+  res.json(bookings);
+});
+
 const updateTransaction = asyncHandler(async (req, res) => {
   const transaction = await Transaction.findById(req.params.id);
 
@@ -78,4 +83,4 @@ const updateTransaction = asyncHandler(async (req, res) => {
   }
 });
 
-export { createBooking, getBookingById, updateTransaction };
+export { createBooking, getBookingById, getUserBookings, updateTransaction };
