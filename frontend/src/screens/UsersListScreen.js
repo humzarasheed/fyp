@@ -1,21 +1,27 @@
 import React, { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { listUsers } from '../actions/userActions';
+import { listUsers, deleteUser } from '../actions/userActions';
 import Loader from '../components/Loader';
 import Message from '../components/Message';
 import { Button, Container, Table } from 'react-bootstrap';
 import { LinkContainer } from 'react-router-bootstrap';
 import { useNavigate } from 'react-router-dom';
+import { ToastContainer, toast } from 'react-toastify';
+
+import 'react-toastify/dist/ReactToastify.css';
 
 const UsersListScreen = () => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
-    
-    const usersList = useSelector(state => state.usersList);
-    const {loading, error, users} = usersList;
 
     const userLogin = useSelector((state) => state.userLogin);
     const { userInfo } = userLogin;
+    
+    const usersList = useSelector(state => state.usersList);
+    const { loading, error, users } = usersList;
+    
+    const userDelete = useSelector(state => state.userDelete);
+    const { success:deleteSuccess } = userDelete;
 
     useEffect(() => {
         if(userInfo && userInfo.isAdmin) {
@@ -23,14 +29,20 @@ const UsersListScreen = () => {
         } else {
             navigate("/login");
         }
-    }, [dispatch, navigate, userInfo]);
+        if(deleteSuccess) {
+            toast.info('User Deleted Successfully!');
+          }
+    }, [dispatch, navigate, userInfo, deleteSuccess]);
 
-    const deleteUser = (id) => {
-        console.log('working');
+    const handleDeleteUser = (id) => {
+        if(window.confirm("Are you sure?")) {
+            dispatch(deleteUser(id));
+        }
     }
 
   return (
     <Container>
+        <ToastContainer />
         <h1 className='py-3'>Users</h1>
         {
             loading ? <Loader /> : error ? <Message variant='danger'>{error}</Message> : (
@@ -55,7 +67,7 @@ const UsersListScreen = () => {
                                 <LinkContainer to={`/user/${user._id}/edit`}>
                                     <Button variant='info' className='btn-sm'><i className='fas fa-edit'></i></Button>
                                 </LinkContainer>
-                                <Button variant='danger' className='btn-sm ms-2' onClick={() => deleteUser(user._id)}><i className='fas fa-trash'></i></Button>
+                                <Button variant='danger' className='btn-sm ms-2' onClick={() => handleDeleteUser(user._id)}><i className='fas fa-trash'></i></Button>
                             </td>
                         </tr>
                     ))}

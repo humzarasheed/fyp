@@ -96,10 +96,22 @@ const getUsers = asyncHandler(async (req, res) => {
     res.send(users);
 });
 
+const deleteUser = asyncHandler(async (req, res) => {
+    const user = await User.findById(req.params.id);
+    if(user) {
+        await user.deleteOne();
+        res.json({ message: 'User Removed' });
+    } else {
+        res.status(404);
+        throw new Error("User Not Found!");
+    }
+});
+
 export {
     registerUser,
     authenticateUser,
     userProfile,
     updateUserProfile,
-    getUsers
+    getUsers,
+    deleteUser
 }
