@@ -72,6 +72,21 @@ const Header = () => {
                 </LinkContainer>
                 )
               }
+              {
+                userInfo && userInfo.isAdmin && (
+                  <NavDropdown title='Admin' id='adminmenu'>
+                    <LinkContainer to="/admin/services">
+                      <NavDropdown.Item>Services</NavDropdown.Item>
+                    </LinkContainer>
+                    <LinkContainer to="/admin/users">
+                      <NavDropdown.Item>Manage Users</NavDropdown.Item>
+                    </LinkContainer>
+                    <LinkContainer to="/admin/bookings">
+                      <NavDropdown.Item>View Bookings</NavDropdown.Item>
+                    </LinkContainer>
+                  </NavDropdown>
+                )
+              }
               {/* <NavDropdown title="Link" id="navbarScrollingDropdown">
                 <NavDropdown.Item href="/action">Action</NavDropdown.Item>
                 <NavDropdown.Divider />

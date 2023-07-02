@@ -91,9 +91,15 @@ const updateUserProfile = asyncHandler(async (req, res) => {
     res.send('Success');
 });
 
+const getUsers = asyncHandler(async (req, res) => {
+    const users = await User.find({});
+    res.send(users);
+});
+
 export {
     registerUser,
     authenticateUser,
     userProfile,
-    updateUserProfile
+    updateUserProfile,
+    getUsers
 }
