@@ -13,6 +13,7 @@ import CheckoutScreen from "./screens/CheckoutScreen";
 import ScrollToTop from "./components/ScrollToTop";
 import BookingScreen from "./screens/BookingScreen";
 import UsersListScreen from "./screens/UsersListScreen";
+import UserEditScreen from "./screens/UserEditScreen";
 
 const App = () => {
   return (
@@ -30,6 +31,7 @@ const App = () => {
             <Route path="/checkout" Component={CheckoutScreen} />
             <Route path="/bookings/:id" Component={BookingScreen} />
             <Route path="/admin/users" Component={UsersListScreen} />
+            <Route path="/admin/users/:id/edit" Component={UserEditScreen} />
           </Routes>
         {/* </Container> */}
       </main>

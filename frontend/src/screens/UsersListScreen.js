@@ -64,7 +64,7 @@ const UsersListScreen = () => {
                             <td className="p-2"><a href={`mailto:${user.email}`}>{user.email}</a></td>
                             <td className="p-2">{user.phone}</td>
                             <td className="p-2">
-                                <LinkContainer to={`/user/${user._id}/edit`}>
+                                <LinkContainer to={`/admin/users/${user._id}/edit`}>
                                     <Button variant='info' className='btn-sm'><i className='fas fa-edit'></i></Button>
                                 </LinkContainer>
                                 <Button variant='danger' className='btn-sm ms-2' onClick={() => handleDeleteUser(user._id)}><i className='fas fa-trash'></i></Button>

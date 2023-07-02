@@ -107,11 +107,51 @@ const deleteUser = asyncHandler(async (req, res) => {
     }
 });
 
+const getUserById = asyncHandler(async (req, res) => {
+    const user = await User.findById(req.params.id);
+    if(user) {
+        res.json(user);
+    } else {
+        res.status(404);
+        throw new Error("User Not Found. Invalid Credentials.");
+    }
+    res.send('Success');
+});
+
+const updateUser = asyncHandler(async (req, res) => {
+    const user = await User.findById(req.params.id);
+    if(user) {
+        user.name = req.body.name || user.name;
+        user.email = req.body.email || user.email;
+        user.phone = req.body.phone || user.phone;
+
+        if(req.body.password && user.isAdmin) {
+            user.password = req.body.password;
+        }
+
+        const updatedUser = await user.save();
+
+        res.json({
+            _id: updatedUser._id,
+            name: updatedUser.name,
+            email: updatedUser.email,
+            isAdmin: updatedUser.isAdmin
+        });
+
+    } else {
+        res.status(404);
+        throw new Error("User Not Found.");
+    }
+    res.send('Success');
+});
+
 export {
     registerUser,
     authenticateUser,
     userProfile,
     updateUserProfile,
     getUsers,
-    deleteUser
+    deleteUser,
+    getUserById,
+    updateUser
 }
